@@ -199,6 +199,8 @@ type Form = {
   sessionIntervalDays: string;
   isVisibleWeb: boolean;
   displayOrder: string;
+  /** 1.73.0 — La última sesión es un retoque y no se cobra. */
+  ultimaEsRetoque: boolean;
 };
 
 const EMPTY: Form = {
@@ -217,6 +219,7 @@ const EMPTY: Form = {
   sessionIntervalDays: "",
   isVisibleWeb: true,
   displayOrder: "0",
+  ultimaEsRetoque: false,
 };
 
 /**
@@ -408,6 +411,7 @@ export function PacksAdminPage({ area }: { area?: string } = {}) {
       sessionIntervalDays: diasAForm(p.sessionIntervalDays),
       isVisibleWeb: p.isVisibleWeb ?? true,
       displayOrder: p.displayOrder != null ? String(p.displayOrder) : "0",
+      ultimaEsRetoque: p.lastSessionIsTouchup === true,
     });
     setFormError(null);
     setDuplicados([]);
@@ -444,6 +448,7 @@ export function PacksAdminPage({ area }: { area?: string } = {}) {
       packDiscountPercentage:
         !aMano && tieneDescuentoPropio ? Number(form.descuentoPropio) || 0 : null,
       packRoundingBase: !aMano && tieneDescuentoPropio ? Number(form.redondeoPropio) || 1 : null,
+      lastSessionIsTouchup: form.ultimaEsRetoque,
       // Un pack de un combo no lleva renglones propios; uno de un servicio
       // suelto lleva exactamente uno.
       lines: form.repite === "servicio" && form.serviceId ? [{ serviceId: form.serviceId }] : [],
@@ -522,6 +527,9 @@ export function PacksAdminPage({ area }: { area?: string } = {}) {
       ? precioPack(
           unidad,
           { packSesiones: sesiones, packDescuentoPct: descuentoVigente.d, packRedondeo: descuentoVigente.r },
+          null,
+          // El retoque se entrega pero no se cobra: el pack cuesta N − 1 sesiones.
+          form.ultimaEsRetoque ? 1 : 0,
         )
       : null;
   const finalLista = aMano
@@ -719,6 +727,22 @@ export function PacksAdminPage({ area }: { area?: string } = {}) {
               placeholder="4"
             />
           </Field>
+        </div>
+
+        <div className="space-y-1">
+          <label className="flex items-center gap-2 text-sm text-ink">
+            <input
+              type="checkbox"
+              checked={form.ultimaEsRetoque}
+              onChange={(e) => setForm({ ...form, ultimaEsRetoque: e.target.checked })}
+              className="h-4 w-4 accent-[var(--color-primary)]"
+            />
+            La última sesión es retoque (no se cobra)
+          </label>
+          <p className="text-xs text-ink-soft">
+            Para Botox, ácido hialurónico, etc. El pack cuesta una sesión menos y la última dice
+            «Retoque» en la agenda y en la ficha de la clienta.
+          </p>
         </div>
 
         <div className="space-y-3 rounded-xl border border-surface-high p-3">

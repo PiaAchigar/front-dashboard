@@ -228,6 +228,8 @@ export type ComboAdmin = {
   /** Descuento propio del pack. NULL = usa el tarifario del área. */
   packDiscountPercentage: number | null;
   packRoundingBase: number | null;
+  /** 1.73.0 — La última sesión del pack es un retoque y no se cobra. Opcional: una API vieja no lo manda. */
+  lastSessionIsTouchup?: boolean;
   /** Los servicios se hacen en la MISMA visita (mismo día, no pegados). */
   servicesTogether: boolean;
   // Sólo vienen en los packs, calculados al leer:

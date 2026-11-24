@@ -412,3 +412,51 @@ describe("PacksAdminPage — días entre sesiones", () => {
     expect(within(dialog).getByLabelText(/días entre sesiones/i)).toHaveValue("10");
   });
 });
+
+describe("PacksAdminPage — la última sesión es retoque (#36)", () => {
+  async function abrirNuevoPack(user: ReturnType<typeof userEvent.setup>) {
+    await user.click(await screen.findByRole("button", { name: /^agregar$/i }));
+    const dialog = await screen.findByRole("dialog");
+    await user.type(within(dialog).getByLabelText(/nombre/i), "Botox × 4");
+    await user.selectOptions(within(dialog).getByLabelText(/^combo/i), COMBO_FACIAL);
+    await user.clear(within(dialog).getByLabelText(/cuántas veces/i));
+    await user.type(within(dialog).getByLabelText(/cuántas veces/i), "4");
+    return dialog;
+  }
+
+  it("el pack ofrece la tilde, apagada de entrada", async () => {
+    const user = userEvent.setup();
+    render(<PacksAdminPage area="Estética" />, { wrapper });
+    const dialog = await abrirNuevoPack(user);
+    expect(
+      within(dialog).getByLabelText(/la última sesión es retoque \(no se cobra\)/i),
+    ).not.toBeChecked();
+  });
+
+  it("al tildarla el precio resultante cobra una sesión menos y viaja el flag", async () => {
+    const enviados: Record<string, unknown>[] = [];
+    vi.stubGlobal("fetch", makeFetchMock({ enviados }));
+    const user = userEvent.setup();
+    render(<PacksAdminPage area="Estética" />, { wrapper });
+    const dialog = await abrirNuevoPack(user);
+
+    // 30.000 × 4 × 0,85 = 102.000
+    expect(await within(dialog).findByTestId("precio-pack")).toHaveTextContent("$102.000");
+    await user.click(within(dialog).getByLabelText(/la última sesión es retoque/i));
+    // 30.000 × 3 × 0,85 = 76.500 → 77.000 (redondeo a 1.000)
+    expect(within(dialog).getByTestId("precio-pack")).toHaveTextContent("$77.000");
+
+    await user.click(within(dialog).getByRole("button", { name: /guardar/i }));
+    await waitFor(() => expect(enviados.length).toBeGreaterThan(0));
+    expect(enviados.at(-1)).toMatchObject({ kind: "pack", lastSessionIsTouchup: true });
+  });
+
+  it("al editar un pack con retoque llega tildada", async () => {
+    vi.stubGlobal("fetch", makeFetchMock({ packs: [{ ...PACK, lastSessionIsTouchup: true }] }));
+    const user = userEvent.setup();
+    render(<PacksAdminPage area="Estética" />, { wrapper });
+    await user.click((await screen.findAllByTitle("Editar"))[0]!);
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByLabelText(/la última sesión es retoque/i)).toBeChecked();
+  });
+});

@@ -34,6 +34,8 @@ export type ComboInput = {
   packDiscountPercentage?: number | null;
   packRoundingBase?: number | null;
   servicesTogether?: boolean | null;
+  /** 1.73.0 — Sólo un pack: la última sesión es un retoque y no se cobra. */
+  lastSessionIsTouchup?: boolean | null;
   lines: ComboLineInput[];
 };
 
