@@ -55,3 +55,19 @@ describe("HELP_ARTICLES — integridad", () => {
     }
   });
 });
+
+describe("Centro de ayuda — servicio con retoque (#36)", () => {
+  const TITULO = "¿Cómo configuro un servicio con retoque, como el Botox?";
+
+  it.each(["retoque", "botox", "ácido hialurónico"])('se encuentra buscando "%s"', async (q) => {
+    await buscar(q);
+    expect(screen.getByText(TITULO)).toBeInTheDocument();
+  });
+
+  it("nombra los botones y campos reales de la pantalla de Packs", () => {
+    const a = HELP_ARTICLES.find((x) => x.title === TITULO)!;
+    for (const texto of ["Agregar", "La última sesión es retoque (no se cobra)", "Días entre sesiones", "Cuántas veces"]) {
+      expect(a.body).toContain(texto);
+    }
+  });
+});

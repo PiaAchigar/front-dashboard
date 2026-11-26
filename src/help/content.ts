@@ -52,6 +52,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
     section: "Administración",
   },
   {
+    id: "pack-con-retoque",
+    title: "¿Cómo configuro un servicio con retoque, como el Botox?",
+    body: "Un servicio con retoque es el que se aplica una vez y, a los pocos días, la clienta vuelve a un retoque que NO se cobra (Botox, ácido hialurónico y similares). Se arma como un Pack de 2 sesiones: la aplicación y el retoque.\n\n1) Entrá a Administración, elegí el área del servicio (por ejemplo Estética) y abrí la solapa Packs.\n\n2) Apretá Agregar para un pack nuevo. Si ya tenés el pack, abrilo para editarlo.\n\n3) Poné el nombre (por ejemplo \"Botox con retoque\"). En \"Repite\" elegí \"Un servicio suelto\" y buscá el servicio. En \"Cuántas veces\" poné 2: la aplicación y el retoque.\n\n4) Tildá \"La última sesión es retoque (no se cobra)\".\n\n5) Mirá el \"Precio del pack\": ahora muestra el precio de 1 sesión (todas menos la del retoque). Si el pack tiene descuento, el descuento se aplica sobre ese precio.\n\n6) En \"Días entre sesiones\" cargá cada cuánto se hace el retoque (por ejemplo 15). Así, al agendar, el sistema propone el retoque a esa distancia de la aplicación.\n\n7) Guardá.\n\nCuando se vende el pack, la última sesión aparece como \"Retoque\" en la tarjeta del turno de la agenda y en la ficha de la clienta.\n\nA tener en cuenta:\n- Sirve para cualquier servicio que lleve retoque, no solo Botox.\n- No aplica a los packs de Depilación.\n- Si más adelante destildás la opción, las compras que ya se vendieron dejan de decir \"Retoque\", pero el precio que se cobró no cambia.",
+    tags: ["retoque", "botox", "ácido hialurónico", "pack", "sesión", "no se cobra", "días entre sesiones", "configurar"],
+    section: "Administración",
+  },
+  {
     id: "promo-como-funciona",
     title: "¿Cómo armo una promo?",
     body: "Una promo agrupa varios servicios a un precio especial. Cargás los servicios que incluye y, por cada uno, elegís la proveedora que lo realiza y cuánto se le paga. El descuento puede ser un porcentaje sobre el subtotal o un monto fijo. Al guardar, el sistema congela el subtotal y el total final.",
