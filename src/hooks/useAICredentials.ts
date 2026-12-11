@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../auth/AuthContext";
 import { apiFetch } from "../lib/api-client";
+import { CUENTA_IA_KEY } from "./useCuentaIA";
 import { EMBEDDINGS_STATUS_KEY } from "./useEmbeddingsStatus";
 
 const KEY = "ai-credentials";
@@ -64,6 +65,7 @@ export function useGuardarCredencial() {
       qc.invalidateQueries({ queryKey: [KEY] });
       // Guardar una credencial nueva puede cambiar `credencial_activa`.
       qc.invalidateQueries({ queryKey: [EMBEDDINGS_STATUS_KEY] });
+      qc.invalidateQueries({ queryKey: [CUENTA_IA_KEY] });
     },
   });
 }

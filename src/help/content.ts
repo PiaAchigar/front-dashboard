@@ -24,6 +24,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
     section: "General",
   },
   {
+    id: "saldo-openai",
+    title: "¿Qué hago si me avisa que falta saldo en OpenAI?",
+    body: "Bella IA y el buscador inteligente de la web usan una cuenta de OpenAI que se paga por uso. Si se queda sin saldo, dejan de funcionar. Agenda, Facturación, los mensajes del Inbox y las respuestas automáticas siguen andando.\n\nEl aviso: si la cuenta se corta, aparece un cartel rojo arriba de todas las pantallas. El sistema la revisa cada hora.\n\nCargar saldo:\n1) Entrá a platform.openai.com, Settings > Billing, y tocá \"Buy credits\".\n2) Volvé a Configuración > Inteligencia Artificial y tocá \"Probar la cuenta\". El cartel se va cuando OpenAI responde bien. Puede tardar unos minutos.\n\nQue te avise antes: en esa misma pantalla anotá el saldo que ves en OpenAI y cuándo vence. Te avisamos cuando queda un dólar o faltan 15 días para que venza. Cada vez que cargues saldo, anotá el total nuevo. Es un cálculo, porque OpenAI no deja consultar el saldo desde otro sistema.\n\nSi tenés prendida la recarga automática en OpenAI (\"Auto-reload\"), no hace falta anotar nada: si la tarjeta falla y la cuenta se corta, el cartel rojo aparece igual.\n\nEstas opciones son sólo para un Administrador.",
+    tags: ["openai", "saldo", "crédito", "bella", "ia", "inteligencia artificial", "buscador", "tarjeta"],
+    section: "General",
+  },
+  {
     id: "archivados-vista",
     title: "¿Cómo veo y restauro lo que archivé?",
     body: "En cualquier listado de Administración tenés un interruptor \"Archivados\". Al activarlo, la tabla muestra SOLO los registros archivados, cada uno con un botón para restaurarlo. Al desactivarlo, volvés a ver solo los activos.",

@@ -6,6 +6,7 @@ import { useAgendarHandoff } from "../lib/agendar-handoff";
 import { useRecordarSolapa } from "./UltimaSolapa";
 import { AvisosProvider, useAvisosEstado } from "../lib/avisos-context";
 import { useAvisosDeMensajes } from "../hooks/useAvisosDeMensajes";
+import { AlertaCuentaIA } from "./AlertaCuentaIA";
 import { AvisoToast } from "./AvisoToast";
 import { can, type Section } from "../lib/permissions";
 import {
@@ -193,6 +194,7 @@ function AppShellInner() {
           <h1 className="font-display text-lg text-ink">PiuBella</h1>
         </header>
 
+        <AlertaCuentaIA />
         <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-surface">
           <CheckoutHandoffProvider>
             <Outlet />

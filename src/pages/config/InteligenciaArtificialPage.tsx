@@ -10,6 +10,7 @@ import {
   type CredencialInput,
   type ValidacionResultado,
 } from "../../hooks/useAICredentials";
+import { SaldoOpenAI } from "./SaldoOpenAI";
 import {
   useEmbeddingsStatus,
   useRecalcularLote,
@@ -171,8 +172,7 @@ export function InteligenciaArtificialPage() {
           Inteligencia Artificial
         </h2>
         <p className="text-xs text-ink-soft">
-          Credencial de OpenAI para generar los embeddings que alimentan el
-          buscador de la web pública.
+          Cuenta de OpenAI que usan Bella IA y el buscador de la web pública.
         </p>
       </div>
 
@@ -272,6 +272,8 @@ export function InteligenciaArtificialPage() {
           </div>
         </div>
       </section>
+
+      <SaldoOpenAI />
 
       {/* Bloque 2 — Estado */}
       <section className="max-w-xl rounded-xl border border-surface-high p-4">

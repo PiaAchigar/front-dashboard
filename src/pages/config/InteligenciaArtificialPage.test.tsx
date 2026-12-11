@@ -32,6 +32,7 @@ vi.mock("../../hooks/useAICredentials", () => ({
   useValidarCredencial: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useGuardarCredencial: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
+vi.mock("./SaldoOpenAI", () => ({ SaldoOpenAI: () => null }));
 vi.mock("../../components/ui/Toast", () => ({
   useToast: () => ({ success: vi.fn(), error: vi.fn() }),
 }));
