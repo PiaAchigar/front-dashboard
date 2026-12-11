@@ -24,6 +24,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
     section: "General",
   },
   {
+    id: "costo-bella",
+    title: "¿Cuánto cuesta usar Bella IA?",
+    body: "Muy poco: unos US$ 0,0003 por respuesta. Mil respuestas cuestan alrededor de 30 centavos de dólar, así que con US$ 5 alcanza para miles.\n\nSe paga a OpenAI, con el saldo que cargás en su página. No es un abono mensual: se descuenta sólo lo que se usa.\n\nCada borrador que escribe Bella se cobra, aunque después lo edites o lo descartes. Si la consulta es larga o pregunta varias cosas, puede costar un poco más.\n\nLas respuestas automáticas de la solapa Reglas y el aviso fuera de horario no usan inteligencia artificial, así que no gastan saldo de OpenAI.\n\nEl saldo de OpenAI tiene fecha de vencimiento. Como Bella gasta tan poco, conviene cargar de a US$ 5.\n\nEs un costo medido en diciembre de 2026. OpenAI puede cambiar sus precios.",
+    tags: ["bella", "ia", "inteligencia artificial", "costo", "precio", "cuánto sale", "openai", "saldo"],
+    section: "General",
+  },
+  {
     id: "saldo-openai",
     title: "¿Qué hago si me avisa que falta saldo en OpenAI?",
     body: "Bella IA y el buscador inteligente de la web usan una cuenta de OpenAI que se paga por uso. Si se queda sin saldo, dejan de funcionar. Agenda, Facturación, los mensajes del Inbox y las respuestas automáticas siguen andando.\n\nEl aviso: si la cuenta se corta, aparece un cartel rojo arriba de todas las pantallas. El sistema la revisa cada hora.\n\nCargar saldo:\n1) Entrá a platform.openai.com, Settings > Billing, y tocá \"Buy credits\".\n2) Volvé a Configuración > Inteligencia Artificial y tocá \"Probar la cuenta\". El cartel se va cuando OpenAI responde bien. Puede tardar unos minutos.\n\nQue te avise antes: en esa misma pantalla anotá el saldo que ves en OpenAI y cuándo vence. Te avisamos cuando queda un dólar o faltan 15 días para que venza. Cada vez que cargues saldo, anotá el total nuevo. Es un cálculo, porque OpenAI no deja consultar el saldo desde otro sistema.\n\nSi tenés prendida la recarga automática en OpenAI (\"Auto-reload\"), no hace falta anotar nada: si la tarjeta falla y la cuenta se corta, el cartel rojo aparece igual.\n\nEstas opciones son sólo para un Administrador.",
