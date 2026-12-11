@@ -17,6 +17,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
     section: "General",
   },
   {
+    id: "bella-borradores",
+    title: "¿Cómo uso a Bella IA para responder en el Inbox?",
+    body: "Bella es una asistente con inteligencia artificial. Prepara respuestas con los datos del sistema (precios, servicios, packs, promos, horarios y preguntas frecuentes) y alguien del equipo decide si se envían. La clienta no ve nada hasta ese momento.\n\nPrenderla: CRM > Automatización > Bella IA > \"Bella activa\". Lo puede hacer sólo un Administrador.\n\nUsarla:\n1) En el Inbox, abrí la conversación y elegí \"🤖 Bella IA\" en el selector de asignación.\n2) Cuando la clienta escribe, a los pocos segundos aparece el borrador arriba del campo de texto.\n3) Elegí Enviar borrador, Editar o Descartar.\n\nSi dice \"Bella pide que conteste una persona\", leé el motivo y contestá vos. Pasa con consultas médicas, quejas, pagos, cambios de turno, o cuando no tiene el dato.\n\nSi avisa que un servicio no tiene contraindicaciones cargadas, revisá la respuesta y completalas en Administración: Bella las va a tener en cuenta en las próximas consultas.\n\nConvive con las respuestas automáticas de la solapa Reglas. Cada una tiene su propia opción \"Activa\". Si una regla contesta primero, Bella completa sólo lo que falte.\n\nEl aviso fuera de horario está en la misma solapa y se prende aparte. Es un texto fijo que sale una sola vez por cierre, por WhatsApp. El día y la hora salen de los horarios de atención: si hay un feriado, marcá ese día como cerrado y después volvé a abrirlo.\n\nBella no puede cambiar precios, saldos ni deudas, ni dar turnos.",
+    tags: ["bella", "ia", "inteligencia artificial", "inbox", "whatsapp", "borrador", "respuesta automática", "fuera de horario", "crm"],
+    section: "General",
+  },
+  {
     id: "archivados-vista",
     title: "¿Cómo veo y restauro lo que archivé?",
     body: "En cualquier listado de Administración tenés un interruptor \"Archivados\". Al activarlo, la tabla muestra SOLO los registros archivados, cada uno con un botón para restaurarlo. Al desactivarlo, volvés a ver solo los activos.",
