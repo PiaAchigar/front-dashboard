@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { CheckoutHandoffProvider } from "../lib/checkout-handoff";
 import { useAgendarHandoff } from "../lib/agendar-handoff";
+import { useConversacionHandoff } from "../lib/conversacion-handoff";
 import { useRecordarSolapa } from "./UltimaSolapa";
 import { AvisosProvider, useAvisosEstado } from "../lib/avisos-context";
 import { useAvisosDeMensajes } from "../hooks/useAvisosDeMensajes";
@@ -60,6 +61,7 @@ function AppShellInner() {
   // "Llevame a agendar" desde la ficha de la clienta del CRM. Va acá y no
   // dentro de CrmFrame: ese se desmonta al navegar, antes de poder hacerlo.
   useAgendarHandoff();
+  useConversacionHandoff();
   // En qué solapa quedó cada sección, para devolverla ahí al volver.
   useRecordarSolapa();
   const visibleNavItems = navItems.filter(
